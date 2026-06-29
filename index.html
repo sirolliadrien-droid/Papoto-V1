@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#d71920" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
   <link rel="stylesheet" href="styles.css" />
-  <title>PAPOTO HTB · EQOS V9</title>
+  <title>PAPOTO HTB · EQOS V10</title>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <div><h1>PAPOTO HTB <span>V9</span></h1><p>Contrôle réglage câbles · EQOS · angles en gon</p></div>
+      <div><h1>PAPOTO HTB <span>V10</span></h1><p>Contrôle réglage câbles · EQOS · angles en gon</p></div>
       <img src="logo-eqos.png" alt="EQOS Energie" class="logo-eqos" /><button id="installBtn" class="ghost" hidden>Installer l’application</button>
     </header>
 
@@ -27,7 +27,7 @@
         <label>N° pylône droite<input id="pyloneD" type="text" placeholder="ex. 239" /></label>
         <label>Armement pylône gauche<select id="armementG"></select></label>
         <label>Armement pylône droite<select id="armementD"></select></label>
-        <label>Câble / faisceau contrôlé<select id="positionCable"><option>G1</option><option>G2</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option></select></label>
+        <label>Câble / faisceau contrôlé<select id="positionCable"><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option><option>G1</option><option>G2</option></select></label>
       </div>
       <div class="arm-card">
         <canvas id="armCanvas" width="760" height="130" aria-label="Prévisualisation armements"></canvas>
@@ -102,6 +102,21 @@
         <label>Paramètre théorique optionnel<input id="theo" inputmode="decimal" placeholder="ex. 1575" /></label>
         <label>Tolérance appliquée<input id="tolRead" readonly /></label>
       </div>
+
+      <div class="distance-helper">
+        <div class="section-head"><h3>Calcul optionnel de la distance entre accrochages</h3><span class="pill warn" id="distModePill">Optionnel</span></div>
+        <p class="mini">Si tu connais déjà la distance mesurée, saisis-la directement au-dessus. Sinon, renseigne seulement les deux distances tachéomètre vers les accrochages : les H/V sont repris automatiquement depuis les points 1 et 5.</p>
+        <div class="grid two">
+          <label>Distance tachéo vers accrochage gauche (m)<input id="distG" inputmode="decimal" placeholder="ex. 132,45" /></label>
+          <label>Distance tachéo vers accrochage droite (m)<input id="distD" inputmode="decimal" placeholder="ex. 148,22" /></label>
+        </div>
+        <div class="distance-actions">
+          <button id="calcDistanceBtn" class="ghost" type="button">Calculer la distance</button>
+          <button id="useDistanceBtn" class="primary" type="button" disabled>Utiliser cette distance</button>
+        </div>
+        <div id="distanceResult" class="distance-result">Distance calculée : —</div>
+      </div>
+
       <button id="calcBtn" class="primary" disabled>Calculer</button>
     </section>
 
@@ -127,6 +142,6 @@
   <section id="printReport" class="print-report" aria-hidden="true"></section>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="cables.js"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
