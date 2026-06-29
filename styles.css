@@ -52,3 +52,14 @@ input.invalid{background:#fff1f2;border-color:#dc2626}.row,.arm-card,.cable-info
 .theo-grid strong{display:block;font-size:20px;color:#111827;margin-top:3px}
 @media(max-width:760px){.theo-grid{grid-template-columns:1fr 1fr}.logo-eqos{width:105px}}
 @media print{.report-logo{width:32mm;height:auto}.report-theo{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #555;margin-top:3mm}.report-theo div{border-right:1px solid #999;padding:2mm;text-align:center}.report-theo div:last-child{border-right:0}.report-theo small{display:block;color:#555;font-size:6.8pt}.report-theo strong{font-size:10pt}.eqos{display:none}.report-page.compact{height:auto;max-height:283mm}}
+
+
+/* V10 - calcul optionnel distance entre accrochages */
+.distance-helper{margin-top:14px;border:1px solid #fecaca;background:#fff7f7;border-radius:16px;padding:14px}
+.distance-helper h3{margin:0;color:#111827;font-size:18px;border-left:5px solid #d71920;padding-left:10px}
+.distance-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.distance-result{background:#fff;border:1px solid #fee2e2;border-radius:14px;padding:12px;color:#111827;font-weight:700}
+.ok-line{display:inline-block;margin-top:6px;background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:6px 10px;font-weight:800}
+.span-graphic .dot:first-of-type,.span-graphic .dot:last-of-type{border-color:#d71920;box-shadow:0 0 0 4px rgba(215,25,32,.10)}
+@media(max-width:760px){.distance-actions{display:grid}.distance-actions button{width:100%}}
+@media print{.report-page.compact .report-grid small{font-size:6.7pt;color:#555}}

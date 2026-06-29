@@ -1,4 +1,4 @@
-const CACHE = 'papoto-pwa-v9';
+const CACHE = 'papoto-pwa-v10';
 const ASSETS = ['./','./index.html','./styles.css','./app.js','./cables.js','./manifest.json','./icon-192.png','./icon-512.png','./maskable-icon-512.png','./logo-eqos.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
