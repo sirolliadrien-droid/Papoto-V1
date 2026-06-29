@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>PAPOTO HTB · EQOS V9</title>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div><h1>PAPOTO HTB <span>V9</span></h1><p>Contrôle réglage câbles · EQOS · angles en gon</p></div>
+      <img src="logo-eqos.png" alt="EQOS Energie" class="logo-eqos" /><button id="installBtn" class="ghost" hidden>Installer l’application</button>
+    </header>
+
+    <section class="card chantier">
+      <h2>1 · Chantier</h2>
+      <div class="grid two">
+        <label>Éditeur / opérateur<input id="operateur" type="text" placeholder="Nom" /></label>
+        <label>Nom de la ligne<input id="ligne" type="text" placeholder="ex. 225 kV BEAUTOR - HERIE-LA-VIEVILLE" /></label>
+        <label>Canton déroulé<input id="canton" type="text" placeholder="ex. P12 - P13" /></label>
+        <label>N° pylône gauche<input id="pyloneG" type="text" placeholder="ex. 238" /></label>
+        <label>N° pylône droite<input id="pyloneD" type="text" placeholder="ex. 239" /></label>
+        <label>Armement pylône gauche<select id="armementG"></select></label>
+        <label>Armement pylône droite<select id="armementD"></select></label>
+        <label>Câble / faisceau contrôlé<select id="positionCable"><option>G1</option><option>G2</option><option>P1</option><option>P2</option><option>P3</option><option>P4</option><option>P5</option><option>P6</option></select></label>
+      </div>
+      <div class="arm-card">
+        <canvas id="armCanvas" width="760" height="130" aria-label="Prévisualisation armements"></canvas>
+      </div>
+    </section>
+
+    <section class="card import-card">
+      <h2>Tableau de pose PDF</h2>
+      <div class="grid two">
+        <label>Importer le tableau de pose PDF<input id="posePdf" type="file" accept="application/pdf" /></label>
+        <label>Recherche auto pylônes<input id="poseStatus" readonly value="Aucun tableau importé" /></label>
+      </div>
+      <div id="posePreview" class="pose-preview">Importe le PDF de tableau de flèches de pose pour remplir automatiquement la portée, la flèche théorique et le paramètre théorique suivant la température corrigée.</div>
+    </section>
+
+    <section class="card signatures">
+      <h2>Signatures rapport</h2>
+      <div class="grid two">
+        <label>Géomètre - nom<input id="geoNom" type="text" placeholder="Nom" /></label>
+        <label>Géomètre - prénom<input id="geoPrenom" type="text" placeholder="Prénom" /></label>
+        <label>Chef de chantier - nom<input id="chefNom" type="text" placeholder="Nom" /></label>
+        <label>Chef de chantier - prénom<input id="chefPrenom" type="text" placeholder="Prénom" /></label>
+      </div>
+      <p class="mini">Le PDF imprimé contiendra deux encadrés vierges à signer à la main.</p>
+    </section>
+
+    <section class="card">
+      <h2>2 · Câble et conditions</h2>
+      <div class="grid two">
+        <label>Type de câble<select id="cableSelect"></select></label>
+        <label>Masse utilisée<select id="massMode"><option value="graisse">Graissée</option><option value="nonGraisse">Non graissée</option></select></label>
+        <label>Température câble mesurée (°C)<input id="temperature" inputmode="decimal" placeholder="ex. 15" /></label>
+        <label>Date / heure<input id="dateHeure" type="datetime-local" /></label>
+      </div>
+      <div class="cable-info" id="cableInfo">—</div>
+      <div class="theo-panel" id="theoPanel">
+        <h3>Valeurs théoriques tableau de pose</h3>
+        <div class="theo-grid">
+          <div><small>Ligne</small><strong id="theoLine">—</strong></div>
+          <div><small>Câble PDF</small><strong id="theoCable">—</strong></div>
+          <div><small>Portée théorique</small><strong id="theoSpanBox">—</strong></div>
+          <div><small>Température retenue</small><strong id="theoTempBox">—</strong></div>
+          <div><small>Paramètre théorique</small><strong id="theoParamBox">—</strong></div>
+          <div><small>Flèche théorique Fth</small><strong id="theoFlecheBox">—</strong></div>
+          <div><small>Tension théorique</small><strong id="theoTensionBox">—</strong></div>
+        </div>
+        <p class="mini">Ces valeurs sont préremplies depuis le tableau de pose mais restent modifiables à la main dans les champs ci-dessous.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head"><h2>3 · 5 points de visée</h2><span id="status" class="pill warn">0/5 validés</span></div>
+      <div class="span-graphic" aria-label="Validation des 5 points">
+        <div class="line"></div>
+        <button data-jump="0" class="dot"><i></i><b></b><span>1</span></button>
+        <button data-jump="1" class="dot"><i></i><b></b><span>2</span></button>
+        <button data-jump="2" class="dot"><i></i><b></b><span>3</span></button>
+        <button data-jump="3" class="dot"><i></i><b></b><span>4</span></button>
+        <button data-jump="4" class="dot"><i></i><b></b><span>5</span></button>
+      </div>
+      <div class="labels"><span>Accroche G</span><span>25%</span><span>Milieu</span><span>75%</span><span>Accroche D</span></div>
+      <div class="measure-table" id="measureTable"></div>
+      <div id="warnings" class="warnings"></div>
+    </section>
+
+    <section class="card">
+      <h2>4 · Paramètres de contrôle</h2>
+      <div class="grid two">
+        <label>Distance théorique tableau de pose (m)<input id="spanTheo" inputmode="decimal" readonly placeholder="auto depuis PDF" /></label>
+        <label>Distance mesurée entre accrochages (m)<input id="span" inputmode="decimal" placeholder="ex. 272,39" /></label>
+        <label>Flèche théorique Fth (m)<input id="flecheTheo" inputmode="decimal" placeholder="ex. 7,850" /></label>
+        <label>Paramètre théorique optionnel<input id="theo" inputmode="decimal" placeholder="ex. 1575" /></label>
+        <label>Tolérance appliquée<input id="tolRead" readonly /></label>
+      </div>
+      <button id="calcBtn" class="primary" disabled>Calculer</button>
+    </section>
+
+    <section id="resultCard" class="card result" hidden>
+      <div class="section-head"><h2>5 · Résultat</h2><span id="conformity" class="pill"></span></div>
+      <div class="kpis">
+        <div><small>Paramètre calculé</small><strong id="paramOut">—</strong></div>
+        <div><small>Flèche mesurée Fm</small><strong id="flecheOut">—</strong></div>
+        <div><small>Écart flèche</small><strong id="ecartFlecheOut">—</strong></div>
+        <div><small>Tension réglage</small><strong id="tensionOut">—</strong></div>
+      </div>
+      <!-- schéma câble retiré en V5 -->
+      <div class="mini"><p id="detailOut"></p><div id="seriesOut" class="series"></div></div>
+      <div class="actions"><button id="copyBtn" class="ghost">Copier résultat</button><button id="saveBtn" class="ghost">Sauvegarder et câble suivant</button><button id="printBtn" class="primary">Imprimer / PDF</button></div>
+    </section>
+
+    <section class="card history">
+      <div class="section-head"><h2>Historique local</h2><button id="clearBtn" class="ghost danger">Vider</button></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <section id="printReport" class="print-report" aria-hidden="true"></section>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="cables.js"></script>
+  <script src="app.js?v=9"></script>
+</body>
+</html>
